@@ -1,0 +1,46 @@
+# Intégration continue : à chaque modification, les tests natifs tournent
+# et le firmware est compilé, pour ne jamais flasher en OTA (docs/adr/0005)
+# un firmware qui ne compile pas.
+# secrets.h n'est pas versionné : il est recréé depuis secrets.h.exemple,
+# ce qui vérifie au passage que l'exemple suffit à compiler.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests-natifs:
+    name: Tests natifs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler et exécuter les suites
+        run: firmware/test_native/lancer.sh
+
+  compilation:
+    name: Compilation du firmware
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+
+      # La plateforme espressif32 et sa chaîne de compilation pèsent plusieurs
+      # centaines de Mo : les garder d'une exécution à l'autre.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('**/platformio.ini') }}
+          restore-keys: pio-${{ runner.os }}-
+
+      - name: Installer PlatformIO
+        run: pipx install platformio
+
+      - name: Créer secrets.h depuis l'exemple
+        run: cp include/secrets.h.exemple include/secrets.h
+
+      - name: Compiler
+        run: pio run -e esp32dev

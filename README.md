@@ -2,16 +2,16 @@
 
 **Savoir combien d'eau il reste dans sa cuve (à peu près), depuis son téléphone, et être prévenu avant d'être à sec.**
 
-En Guadeloupe, beaucoup de maisons vivent au rythme des coupures d'eau et des tours d'eau. On installe une cuve tampon et un surpresseur pour tenir entre deux arrivées d'eau, mais on ne sait jamais vraiment ce qu'il reste dedans, jusqu'au moment où le robinet crache de l'air et où la pompe se désamorce.
+En Guadeloupe, beaucoup de maisons vivent au rythme des coupures d'eau et des tours d'eau. On installe une cuve tampon et un surpresseur pour tenir entre deux arrivées d'eau, mais même ça ce n'est pas toujours suffisant et on ne sait pas toujours facilement ce qu'il reste dedans à moins d'aller voir dans la cuve, jusqu'au moment où le robinet crache de l'air et où la pompe risque de se désamorcer.
 
-Wata est un petit boîtier à poser au-dessus de la cuve. Il mesure le niveau d'eau en continu, l'affiche sur une page web de la maison et envoie un message Telegram à toute la famille quand la cuve baisse trop.
+Wata est un petit projet domotique composé d'un boîtier à poser au-dessus de la cuve. Il mesure le niveau d'eau de la cuve en continu via un capteur à ultrason, l'affiche sur une page web accessible uniquement depuis le réseau wifi de la maison et peut également envoyer un message Telegram à toute la famille quand la cuve baisse trop.
 
 ---
 
 ## Ce que ça fait
 
-- **Mesure le niveau de la cuve** toutes les ~300 ms avec un capteur à ultrasons étanche, et filtre les mesures aberrantes.
-- **Donne le niveau en litres utiles**, pas en hauteur : sur une cuve couchée, « à mi-hauteur » ne veut pas dire « à moitié pleine ». Le pourcentage affiché correspond à l'eau que la pompe peut réellement puiser.
+- **Mesure le niveau de la cuve** toutes les ~300 ms avec un capteur à ultrasons étanche
+- **Donne le niveau en litres utiles**
 - **Envoie des alertes Telegram** à des paliers clairs :
   - **niveau bas** (50 % par défaut) : il faut commencer à économiser ;
   - **palier critique** (30 %) : il en reste vraiment peu ;
@@ -22,7 +22,7 @@ Wata est un petit boîtier à poser au-dessus de la cuve. Il mesure le niveau d'
 - **Répond à `/niveau`** sur Telegram, pour toute personne que vous avez autorisée.
 - **Peut publier les alertes dans un groupe Telegram** (la famille, les voisins, la coloc…) sans donner à ce groupe le droit de commander le boîtier.
 - **Garde 8 jours d'historique** (un relevé toutes les 15 min), affichés en graphique sur la page web et téléchargeables en CSV.
-- **Se met à jour par WiFi** une fois installé (OTA) : plus besoin de descendre à la cuve avec un câble USB.
+- **Se met à jour par WiFi** une fois installé (OTA) : plus besoin d'aller voir la cuve avec un câble USB pour mettre à jour.
 - **Redémarre tout seul** en cas de souci (WiFi perdu plus de 15 min, capteur muet plus de 10 min, blocage du programme).
 
 ## Comment ça marche
@@ -41,8 +41,6 @@ Wata est un petit boîtier à poser au-dessus de la cuve. Il mesure le niveau d'
 - **Aucun serveur ni abonnement** : l'ESP32 parle directement à l'API Telegram. Il suffit d'un WiFi qui atteint la cuve (un répéteur fait l'affaire).
 - **Tout se règle à distance** : seuils, calibration, Telegram et réseau se changent par des commandes, envoyées depuis la page web ou par le port série. Les réglages sont gardés en mémoire et survivent aux coupures de courant.
 - **En cas de doute, il se tait plutôt que de mentir** : si le capteur ne répond plus ou si la calibration est incohérente, aucune alerte « plus d'eau » n'est envoyée sur une mesure fausse. Le propriétaire est prévenu du problème.
-
-Les choix de conception sont expliqués un par un dans [`docs/adr/`](docs/adr/), et le vocabulaire utilisé dans le code (volume utile, repère vide, épisode bas…) dans [`CONTEXT.md`](CONTEXT.md).
 
 ## Matériel
 
@@ -181,6 +179,8 @@ curl -d "commande=etat" http://niveau-cuve.local/cli
 
 ## Sécurité : à lire
 
+Ce projet est 100% le produit d'un développement agentique. Le code n'a pas été relu, des failles de sécurité peuvent exister. Si vous en remarquez, signalez les via l'onglet [Security](https://github.com/thibon/wata/security).
+
 La page web et `/cli` **n'ont pas de mot de passe**. Le boîtier part du principe que le WiFi de la maison est un réseau de confiance. **N'exposez jamais le boîtier sur internet** (pas de redirection de port sur la box). Telegram est le seul canal ouvert vers l'extérieur, et il ne répond qu'aux personnes autorisées.
 
 ## Développement
@@ -197,13 +197,11 @@ Il suffit d'un compilateur C++17 (`g++` ou `clang++`). Sur macOS, si les en-têt
 CXXFLAGS="-isystem $(xcrun --show-sdk-path)/usr/include/c++/v1" firmware/test_native/lancer.sh
 ```
 
-La CI GitHub lance ces tests et compile le firmware à chaque modification.
-
 ## Pistes pour la suite
 
 - Prendre en charge les cuves verticales et cubiques (IBC).
 - Compter l'eau qui arrive du réseau avec un débitmètre, pour tenir un journal des coupures (dates, durées) à opposer au fournisseur.
-- Annoncer la prochaine arrivée d'eau d'après les plannings de tours d'eau publiés par les communes.
+- Annoncer la prochaine arrivée d'eau d'après les plannings de tours d'eau publiés par les communes (et voir sir les tours d'eau affichés sont appliqués. Spoiler: pas de partout)
 
 ## Contribuer, poser une question
 
@@ -213,7 +211,7 @@ La CI GitHub lance ces tests et compile le firmware à chaque modification.
 
 ## Support
 
-Wata est un projet open source, maintenu sur du temps libre. Le support est assuré **au mieux** (*best effort*) : les issues et les discussions sont lues et traitées dès que possible, mais sans délai de réponse ni garantie de correction. Comme le précise la licence, le logiciel est fourni « tel quel », sans garantie d'aucune sorte.
+Wata est un projet open source, développé et maintenu sur du temps libre, pour un besoin initialement personnel. Le support est assuré **au mieux** (*best effort*) : les issues et les discussions sont lues et traitées dès que possible, mais sans délai de réponse ni garantie de correction. Comme le précise la licence, le logiciel est fourni « tel quel », sans garantie d'aucune sorte.
 
 ## Usage commercial
 

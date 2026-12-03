@@ -1,6 +1,6 @@
 # Wata — niveau de cuve et alertes Telegram
 
-**Savoir combien d'eau il reste dans sa cuve, depuis son téléphone, et être prévenu avant d'être à sec.**
+**Savoir combien d'eau il reste dans sa cuve (à peu près), depuis son téléphone, et être prévenu avant d'être à sec.**
 
 En Guadeloupe, beaucoup de maisons vivent au rythme des coupures d'eau et des tours d'eau. On installe une cuve tampon et un surpresseur pour tenir entre deux arrivées d'eau, mais on ne sait jamais vraiment ce qu'il reste dedans, jusqu'au moment où le robinet crache de l'air et où la pompe se désamorce.
 

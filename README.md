@@ -211,6 +211,18 @@ La CI GitHub lance ces tests et compile le firmware à chaque modification.
 - **Une question, un retour d'installation, une photo de votre montage** : passez par les [discussions](https://github.com/thibon/wata/discussions).
 - **Une faille de sécurité** : signalez-la en privé avec le bouton *Report a vulnerability* de l'onglet [Security](https://github.com/thibon/wata/security), pas dans une issue publique.
 
+## Support
+
+Wata est un projet open source, maintenu sur du temps libre. Le support est assuré **au mieux** (*best effort*) : les issues et les discussions sont lues et traitées dès que possible, mais sans délai de réponse ni garantie de correction. Comme le précise la licence, le logiciel est fourni « tel quel », sans garantie d'aucune sorte.
+
+## Usage commercial
+
+Le projet est open source : vous êtes libre de le reprendre, de l'adapter, de le réutiliser et de le revendre, seul ou intégré à vos propres prestations, dans le respect de la [licence MIT](LICENSE).
+
+Je ne propose **aucun service aux particuliers** : ni vente de boîtiers, ni installation, ni assistance individuelle en dehors des issues et des discussions.
+
+En revanche, je suis ouvert aux **échanges avec les professionnels** : plombiers, électriciens, installateurs, conciergeries, gestionnaires de locations, syndics… Si vous voulez proposer Wata à vos clients et en discuter, écrivez à **[projet-monitoring-cuve@outlook.fr](mailto:projet-monitoring-cuve@outlook.fr)**.
+
 ## Licence
 
 Distribué sous [licence MIT](LICENSE) : vous pouvez utiliser, modifier et redistribuer ce code librement, y compris dans un projet commercial, à condition de conserver la mention de copyright et le texte de la licence.

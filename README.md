@@ -1,10 +1,10 @@
-# Wata — niveau de cuve et alertes Telegram
+# Yadlo — niveau de cuve et alertes Telegram
 
 **Savoir combien d'eau il reste dans sa cuve (à peu près), depuis son téléphone, et être prévenu avant d'être à sec.**
 
 En Guadeloupe, beaucoup de maisons vivent au rythme des coupures d'eau et des tours d'eau. On installe une cuve tampon et un surpresseur pour tenir entre deux arrivées d'eau, mais même ça ce n'est pas toujours suffisant et on ne sait pas toujours facilement ce qu'il reste dedans à moins d'aller voir dans la cuve, jusqu'au moment où le robinet crache de l'air et où la pompe risque de se désamorcer.
 
-Wata est un petit projet domotique composé d'un boîtier à poser au-dessus de la cuve. Il mesure le niveau d'eau de la cuve en continu via un capteur à ultrason, l'affiche sur une page web accessible uniquement depuis le réseau wifi de la maison et peut également envoyer un message Telegram à toute la famille quand la cuve baisse trop.
+Yadlo est un petit projet domotique composé d'un boîtier à poser au-dessus de la cuve. Il mesure le niveau d'eau de la cuve en continu via un capteur à ultrason, l'affiche sur une page web accessible uniquement depuis le réseau wifi de la maison et peut également envoyer un message Telegram à toute la famille quand la cuve baisse trop.
 
 ---
 
@@ -33,7 +33,7 @@ Wata est un petit projet domotique composé d'un boîtier à poser au-dessus de 
    │  A02YYUW     │    (UART)    │  - filtre          │          │                      │
    │  (au-dessus  │              │  - calcul litres   │          ▼                      ▼
    │   de la cuve)│              │  - alertes         │   Page web locale         Telegram
-   └──────────────┘              │  - historique 8 j  │   http://niveau-cuve.local  (alertes,
+   └──────────────┘              │  - historique 8 j  │   http://yadlo.local        (alertes,
                                  └────────────────────┘   graphe, API JSON          /niveau)
 ```
 
@@ -77,8 +77,8 @@ Fixez le capteur **au-dessus de la cuve, face vers le bas**, à la verticale de 
 ### 1. Récupérer le code et l'outil de compilation
 
 ```bash
-git clone https://github.com/thibon/wata.git
-cd wata
+git clone https://github.com/thibon/yadlo.git
+cd yadlo
 ```
 
 Installez [VS Code](https://code.visualstudio.com/) puis l'extension **PlatformIO IDE**. Ouvrez le dossier `firmware/`.
@@ -149,7 +149,7 @@ Sur le WiFi de la maison :
 
 | Adresse | Contenu |
 |---|---|
-| `http://niveau-cuve.local/` | niveau actuel et état du boîtier |
+| `http://yadlo.local/` | niveau actuel et état du boîtier |
 | `/graphe` | courbe des 8 derniers jours |
 | `/serie.csv` | ces mêmes relevés, à ouvrir dans un tableur |
 | `/api` | tout l'état en JSON, pour Home Assistant ou un script |
@@ -159,7 +159,7 @@ Sur le WiFi de la maison :
 Les commandes s'envoient depuis `/commande`, par le port série, ou en ligne de commande :
 
 ```bash
-curl -d "commande=etat" http://niveau-cuve.local/cli
+curl -d "commande=etat" http://yadlo.local/cli
 ```
 
 | Commande | Effet |
@@ -179,7 +179,7 @@ curl -d "commande=etat" http://niveau-cuve.local/cli
 
 ## Sécurité : à lire
 
-Ce projet est 100% le produit d'un développement agentique. Le code n'a pas été relu, des failles de sécurité peuvent exister. Si vous en remarquez, signalez les via l'onglet [Security](https://github.com/thibon/wata/security).
+Ce projet est 100% le produit d'un développement agentique. Le code n'a pas été relu, des failles de sécurité peuvent exister. Si vous en remarquez, signalez les via l'onglet [Security](https://github.com/thibon/yadlo/security).
 
 La page web et `/cli` **n'ont pas de mot de passe**. Le boîtier part du principe que le WiFi de la maison est un réseau de confiance. **N'exposez jamais le boîtier sur internet** (pas de redirection de port sur la box). Telegram est le seul canal ouvert vers l'extérieur, et il ne répond qu'aux personnes autorisées.
 
@@ -205,13 +205,13 @@ CXXFLAGS="-isystem $(xcrun --show-sdk-path)/usr/include/c++/v1" firmware/test_na
 
 ## Contribuer, poser une question
 
-- **Un bug, une idée d'amélioration** : ouvrez une [issue](https://github.com/thibon/wata/issues).
-- **Une question, un retour d'installation, une photo de votre montage** : passez par les [discussions](https://github.com/thibon/wata/discussions).
-- **Une faille de sécurité** : signalez-la en privé avec le bouton *Report a vulnerability* de l'onglet [Security](https://github.com/thibon/wata/security), pas dans une issue publique.
+- **Un bug, une idée d'amélioration** : ouvrez une [issue](https://github.com/thibon/yadlo/issues).
+- **Une question, un retour d'installation, une photo de votre montage** : passez par les [discussions](https://github.com/thibon/yadlo/discussions).
+- **Une faille de sécurité** : signalez-la en privé avec le bouton *Report a vulnerability* de l'onglet [Security](https://github.com/thibon/yadlo/security), pas dans une issue publique.
 
 ## Support
 
-Wata est un projet open source, développé et maintenu sur du temps libre, pour un besoin initialement personnel. Le support est assuré **au mieux** (*best effort*) : les issues et les discussions sont lues et traitées dès que possible, mais sans délai de réponse ni garantie de correction. Comme le précise la licence, le logiciel est fourni « tel quel », sans garantie d'aucune sorte.
+Yadlo est un projet open source, développé et maintenu sur du temps libre, pour un besoin initialement personnel. Le support est assuré **au mieux** (*best effort*) : les issues et les discussions sont lues et traitées dès que possible, mais sans délai de réponse ni garantie de correction. Comme le précise la licence, le logiciel est fourni « tel quel », sans garantie d'aucune sorte.
 
 ## Usage commercial
 
@@ -219,7 +219,7 @@ Le projet est open source : vous êtes libre de le reprendre, de l'adapter, de l
 
 Je ne propose **aucun service aux particuliers** : ni vente de boîtiers, ni installation, ni assistance individuelle en dehors des issues et des discussions.
 
-En revanche, je suis ouvert aux **échanges avec les professionnels** : plombiers, électriciens, installateurs, conciergeries, gestionnaires de locations, syndics… Si vous voulez proposer Wata à vos clients et en discuter, écrivez à **[projet-monitoring-cuve@outlook.fr](mailto:projet-monitoring-cuve@outlook.fr)**.
+En revanche, je suis ouvert aux **échanges avec les professionnels** : plombiers, électriciens, installateurs, conciergeries, gestionnaires de locations, syndics… Si vous voulez proposer Yadlo à vos clients et en discuter, écrivez à **[projet-monitoring-cuve@outlook.fr](mailto:projet-monitoring-cuve@outlook.fr)**.
 
 ## Licence
 

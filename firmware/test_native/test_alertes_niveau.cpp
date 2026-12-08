@@ -222,7 +222,7 @@ static void test_rearmement_plafonne_a_100_si_seuil_bas_eleve() {
 }
 
 // ---------------------------------------------------------------------
-// Episode bas (ticket #18) et redemarrage (ADR 0007)
+// Episode bas (ticket #18) et redemarrage
 // ---------------------------------------------------------------------
 
 static void test_pas_d_annonce_de_retablissement_sans_episode_bas() {
@@ -270,7 +270,7 @@ static void test_alerte_basse_en_cours_pas_rejouee_apres_redemarrage() {
 }
 
 // ---------------------------------------------------------------------
-// Mesure non fiable : capteur muet ou calibration incoherente (ADR 0011)
+// Mesure non fiable : capteur muet ou calibration incoherente
 // ---------------------------------------------------------------------
 
 static void test_aucun_avis_si_capteur_muet() {
@@ -401,7 +401,7 @@ static void test_rappel_de_l_alerte_critique() {
 }
 
 // ---------------------------------------------------------------------
-// Palier a sec (ADR 0011)
+// Palier a sec
 // ---------------------------------------------------------------------
 
 static void test_alerte_a_sec_une_fois_par_episode() {

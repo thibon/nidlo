@@ -2,7 +2,7 @@
 
 Un boîtier posé au-dessus de la cuve tampon d'une maison, qui mesure en continu l'eau qu'il reste et prévient la maison sur Telegram avant que la cuve soit à sec. Pensé pour la Guadeloupe, où les coupures d'eau et les tours d'eau obligent beaucoup de foyers à vivre sur une cuve.
 
-Ce fichier fixe le vocabulaire employé dans le code, les ADR et les messages.
+Ce fichier fixe le vocabulaire employé dans le code et les messages.
 
 ## Langage
 

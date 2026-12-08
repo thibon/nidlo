@@ -19,7 +19,7 @@ static float partDuDisqueSousLaSurface(float distanceMm, const GeometrieCuve& g)
 
 NiveauCuve niveauCuve(float distanceMm, const GeometrieCuve& g) {
   // Calibration incoherente avec la geometrie : mesure non fiable, jamais
-  // 0 % (docs/adr/0011) -- 0 % declenche l'alerte "plus d'eau".
+  // 0 % -- 0 % declenche l'alerte "plus d'eau".
   float rayon = g.diametre_mm / 2.0f;
   bool reperesDansLeCercle = g.d_pleine_mm >= g.axe_mm - rayon && g.d_vide_mm <= g.axe_mm + rayon;
   if (g.d_vide_mm <= g.d_pleine_mm || !reperesDansLeCercle || g.capacite_l <= 0.0f) {

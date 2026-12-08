@@ -3,8 +3,6 @@
 // Lit la sonde ultrason A02YYUW (UART) posée au-dessus de la cuve tampon,
 // filtre et calibre la mesure, l'expose en WiFi (page web + /api JSON) et
 // au clavier série, et envoie les alertes de niveau sur Telegram.
-//
-// Voir CONTEXT.md à la racine du dépôt pour le vocabulaire.
 
 #include <Arduino.h>
 #include <WiFi.h>

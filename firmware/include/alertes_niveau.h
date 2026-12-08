@@ -1,7 +1,6 @@
 #pragma once
 // Alertes de niveau de la cuve tampon : alerte basse, palier critique,
-// palier a sec et annonce de retablissement (vocabulaire
-// dans CONTEXT.md).
+// palier a sec et annonce de retablissement.
 //
 // Ce module decide QUAND une alerte part et ecrit son texte. L'appelant ne
 // fait que journaliser chaque avis rendu et l'envoyer au proprietaire et aux

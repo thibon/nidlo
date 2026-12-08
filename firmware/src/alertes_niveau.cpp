@@ -38,7 +38,7 @@ static float rearmement(const ConsignesNiveau& c) {
 }
 
 // Un seuil critique non renseigne (negatif) ou pas strictement sous le seuil
-// bas ne juge pas du tout (docs/adr/0009).
+// bas ne juge pas du tout.
 static bool critiqueActif(const ConsignesNiveau& c) {
   return c.seuil_critique_pct >= 0.0f && c.seuil_critique_pct < c.seuil_bas_pct;
 }
@@ -158,7 +158,7 @@ std::vector<std::string> avancerAlertesNiveau(const NiveauCuve& niveau, bool mes
                    texteNombre(c.seuil_critique_pct, 0) + " %.");
   }
 
-  // Palier a sec (docs/adr/0011) : 0 % = repere vide, la pompe va se
+  // Palier a sec : 0 % = repere vide, la pompe va se
   // desamorcer. Jamais rearme tant que la cuve est a sec : un seuil bas
   // negatif rendrait sinon "au-dessus du seuil bas" vrai a 0 %, et l'alerte
   // repartirait a chaque mesure.

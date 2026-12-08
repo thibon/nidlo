@@ -1,5 +1,5 @@
 #pragma once
-// Le bot Telegram, cote messages recus (tickets #14, #16 ; docs/adr/0008) :
+// Le bot Telegram, cote messages recus (tickets #14, #16) :
 // qui a le droit de l'interroger, ce qu'il repond, comment un inconnu est
 // signale au proprietaire, et comment la liste des chats autorises se tient.
 //
@@ -9,7 +9,7 @@
 // voir ../test_native/test_bot_telegram.cpp.
 //
 // Cadre (ticket #14) : Telegram est un canal expose a internet, pas le LAN
-// de confiance de docs/adr/0006. La surface de commande reste /niveau, plus
+// de confiance. La surface de commande reste /niveau, plus
 // /allow pour le proprietaire seul, et un expediteur non autorise ne recoit
 // jamais aucune reponse.
 
@@ -82,6 +82,6 @@ ResultatListe autoriserChat(std::string& liste, const std::string& chatId);
 ResultatListe retirerChat(std::string& liste, const std::string& chatId);
 
 // Destinataires des alertes de niveau de cuve : le proprietaire d'abord,
-// puis chaque chat autorise valide, sans doublon (docs/adr/0008 : n'importe
-// qui a la maison peut couper le robinet de la cuve).
+// puis chaque chat autorise valide, sans doublon : n'importe qui
+// a la maison peut couper le robinet de la cuve.
 std::vector<std::string> destinatairesAlertes(const ChatsTelegram& chats);

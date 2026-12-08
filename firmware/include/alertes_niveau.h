@@ -1,12 +1,10 @@
 #pragma once
 // Alertes de niveau de la cuve tampon : alerte basse, palier critique,
-// palier a sec et annonce de retablissement (docs/adr/0007, 0009, 0011 ;
-// vocabulaire dans CONTEXT.md).
+// palier a sec et annonce de retablissement.
 //
 // Ce module decide QUAND une alerte part et ecrit son texte. L'appelant ne
 // fait que journaliser chaque avis rendu et l'envoyer au proprietaire et aux
-// chats autorises (docs/adr/0008 : toutes les alertes de niveau vont a
-// tous). Sans dependance Arduino, teste nativement -- voir
+// chats autorises : toutes les alertes de niveau vont a tous. Sans dependance Arduino, teste nativement -- voir
 // ../test_native/test_alertes_niveau.cpp.
 
 #include <cstdint>
@@ -32,7 +30,7 @@ struct ConsignesNiveau {
 };
 
 // Memoire du module : ce qui doit survivre d'un appel a l'autre ET d'un
-// redemarrage a l'autre (l'appelant la persiste en NVS, docs/adr/0007).
+// redemarrage a l'autre (l'appelant la persiste en NVS).
 // Un redemarrage reprend l'episode en cours, il ne le rejoue pas.
 struct EtatAlertesNiveau {
   bool bas_notifie = false;
@@ -58,7 +56,7 @@ struct EtatAlertesNiveau {
 //
 // mesureFiable : false si le capteur est muet. Une calibration incoherente
 // (niveau.valide == false) compte de la meme facon : une mesure non fiable
-// ne juge jamais, et ne dit surtout pas "plus d'eau" (docs/adr/0011).
+// ne juge jamais, et ne dit surtout pas "plus d'eau".
 //
 // maintenantEpochS : 0 tant que l'horloge n'est pas synchronisee ; le
 // rappel maximal est alors ignore plutot que juge sur une base fausse.

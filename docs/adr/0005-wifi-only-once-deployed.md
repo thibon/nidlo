@@ -1,3 +1,0 @@
-# Une fois la carte installée à la cuve, le WiFi est la seule interface qui reste
-
-Une fois le boîtier posé au-dessus de la cuve et fermé, le port série est physiquement inaccessible sans démonter l'installation — la carte ne revient jamais sur l'établi. Décision : à partir de ce moment, toute mise à jour de firmware (déjà couverte par ArduinoOTA) et toute modification de configuration ou de calibration doit être possible par WiFi ; le port série reste un outil de développement sur banc, jamais une dépendance de fonctionnement en production. Concevoir une fonctionnalité qui suppose encore un accès série disponible — même juste pour une commande de diagnostic — reviendrait à la rendre irrécupérable dès l'installation faite.

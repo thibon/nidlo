@@ -1,5 +1,5 @@
 #pragma once
-// Conversion distance capteur -> niveau de cuve (docs/adr/0011).
+// Conversion distance capteur -> niveau de cuve.
 //
 // Le niveau de cuve est la part du volume utile -- l'eau entre le repere
 // vide et le repere plein -- d'une cuve tampon traitee comme un cylindre

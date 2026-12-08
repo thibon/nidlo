@@ -3,9 +3,6 @@
 // Lit la sonde ultrason A02YYUW (UART) posée au-dessus de la cuve tampon,
 // filtre et calibre la mesure, l'expose en WiFi (page web + /api JSON) et
 // au clavier série, et envoie les alertes de niveau sur Telegram.
-//
-// Voir CONTEXT.md et docs/adr/ à la racine du dépôt pour le vocabulaire
-// et les décisions d'architecture qui encadrent ce firmware.
 
 #include <Arduino.h>
 #include <WiFi.h>
@@ -41,7 +38,7 @@ constexpr const char* FIRMWARE_VERSION = "1.0.0";
 // ---------------------------------------------------------------------
 // Journal technique (LittleFS) : les evenements autonomes (demarrage,
 // redemarrages de securite) qui n'atteignaient jusqu'ici que le port
-// serie, donc invisibles une fois la carte installee a la cuve (docs/adr/0005).
+// serie, donc invisibles une fois la carte installee a la cuve.
 // ---------------------------------------------------------------------
 constexpr const char* JOURNAL_CHEMIN = "/journal.log";
 constexpr size_t JOURNAL_TAILLE_MAX = 4096; // au-dela, on repart de zero plutot qu'une vraie rotation
@@ -122,9 +119,8 @@ ConsignesNiveau consignesNiveau;
 bool calibrationCoherente(); // definie plus bas (Conversion distance -> niveau de cuve)
 
 // Calibration telle qu'elle est en NVS, partagee par la page, /api et `etat`.
-// Une calibration incoherente avec la cuve rend la mesure non fiable
-// (docs/adr/0011) : le dire ici evite de chercher la panne du cote du
-// capteur.
+// Une calibration incoherente avec la cuve rend la mesure non fiable :
+// le dire ici evite de chercher la panne du cote du capteur.
 String texteCalibration() {
   String t = "d_pleine " + String(dPleineMm, 0) + " mm, d_vide " + String(dVideMm, 0) + " mm";
   if (capaciteNominaleL <= 0) {
@@ -165,7 +161,7 @@ void chargerAdresseIp() {
 // voisins) sans elargir la surface de commande, et un expediteur non
 // autorise continue de ne recevoir aucune reponse. Seule exception cote
 // destination : les alertes de niveau de cuve partent aussi a ces chats
-// (envoyerTelegramATous(), docs/adr/0008). Depuis l'ADR-0012, un sujet du
+// (envoyerTelegramATous()). Un sujet du
 // groupe Telegram peut remplacer ces destinataires pour les alertes
 // d'eau (telegramCanalChatId + telegramCanalThreadId) : c'est une
 // destination de publication, jamais une autorisation, et les commandes y
@@ -232,7 +228,7 @@ Reglages reglages(stockagePrefs, {
       .secret(),
   Reglage::texte("telegramchat", "tgchat", &telegramChatId, FALLBACK_TELEGRAM_CHAT_ID,
                  "chat Telegram du propriétaire"),
-  // ADR-0012 : publication des alertes d'eau dans un groupe Telegram.
+  // Publication des alertes d'eau dans un groupe Telegram.
   // Deux reglages separes parce que la commande simple de la table ne prend
   // qu'un argument ; "raz"/"oublier" ne les effacent pas (ce ne sont ni une
   // calibration ni un reglage reseau).
@@ -251,7 +247,7 @@ Reglages reglages(stockagePrefs, {
       .dansGroupe(GroupeReglage::Reseau).avecNote("reconnecter ou reboot pour appliquer"),
   Reglage::texte("motdepasse", "pass", &motDePasseCourant, FALLBACK_WIFI_PASSWORD, "mot de passe WiFi")
       .dansGroupe(GroupeReglage::Reseau).secret().avecNote("reconnecter ou reboot pour appliquer"),
-  // Purement optionnel depuis docs/adr/0006 : seul ArduinoOTA s'en sert.
+  // Purement optionnel : seul ArduinoOTA s'en sert.
   Reglage::texte("ota", "ota", &otaMotDePasseCourant, FALLBACK_OTA_PASSWORD, "mot de passe OTA")
       .dansGroupe(GroupeReglage::Reseau).secret().avecNote("reboot pour appliquer"),
   Reglage::texte("nom", "nom", &hostnameCourant, FALLBACK_HOSTNAME, "hostname")
@@ -302,7 +298,7 @@ bool envoyerTelegram(const String& message) {
 }
 
 // Alertes de niveau de cuve : au proprietaire ET aux chats autorises
-// (docs/adr/0008, precision "a sec") -- n'importe qui a la maison peut
+// -- n'importe qui a la maison peut
 // couper le robinet de la cuve. Tout le reste reste au proprietaire seul.
 // Un envoi peut prendre jusqu'a 5 s : le chien de garde est nourri entre
 // deux, sans quoi six destinataires suffiraient a le declencher.
@@ -313,7 +309,7 @@ void envoyerTelegramATous(const String& message) {
   }
 }
 
-// Alertes d'eau (ADR-0012) : le sujet du groupe Telegram quand il est
+// Alertes d'eau : le sujet du groupe Telegram quand il est
 // configure, sinon les destinataires historiques. Un echec d'envoi dans le
 // sujet retombe sur ces destinataires : une alerte ne doit jamais se perdre
 // parce que le bot a ete retire du groupe ou que le sujet a ete supprime.
@@ -334,7 +330,7 @@ void envoyerAlerteEau(const String& message) {
 // systeme). Seul le proprietaire et les chats explicitement autorises sont
 // servis ; tout autre expediteur est ignore -- pas juste "non
 // authentifie" : Telegram est un canal expose a internet, pas le LAN de
-// confiance de docs/adr/0006. Ce qui est repondu, a qui, et ce que le
+// confiance. Ce qui est repondu, a qui, et ce que le
 // proprietaire apprend d'un inconnu est decide par bot_telegram.h ; ici,
 // seulement le transport (HTTP, JSON, offset) et l'execution des actions.
 // ---------------------------------------------------------------------
@@ -394,7 +390,7 @@ void verifierCommandesTelegram() {
     // ne dit pas d'ou vient le message.
     std::string expediteur = maj["message"]["from"]["first_name"] | "";
     if (expediteur.empty()) expediteur = maj["message"]["chat"]["title"] | "";
-    // Le sujet « eau » ne sert qu'a la publication (ADR-0012) : une commande
+    // Le sujet « eau » ne sert qu'a la publication : une commande
     // tapee dans le groupe n'est ni traitee ni signalee. Sans cette garde,
     // chaque message du groupe deviendrait une "tentative ignoree" notifiee
     // au proprietaire, et /niveau y repondrait dans le sujet General au lieu
@@ -433,8 +429,8 @@ constexpr uint32_t WDT_TIMEOUT_S = 30;
 
 // Memoire des alertes de niveau (alertes_niveau.h), persistee en NVS : un
 // redemarrage -- perte WiFi > 15 min, capteur muet > 10 min, coupure
-// secteur, flash OTA -- reprend l'episode en cours, il ne le rejoue pas
-// (docs/adr/0007). Une cle NVS par champ.
+// secteur, flash OTA -- reprend l'episode en cours, il ne le rejoue pas.
+// Une cle NVS par champ.
 EtatAlertesNiveau alertesNiveau;
 
 void chargerEtatAlertesNiveau() {
@@ -537,7 +533,7 @@ void lireSonde() {
 }
 
 // =======================================================================
-// Conversion distance -> niveau de cuve (docs/adr/0011) : part du volume
+// Conversion distance -> niveau de cuve : part du volume
 // utile d'un cylindre couche. Le calcul vit dans niveau_cuve.cpp, teste
 // nativement ; ici, seulement la lecture des reglages courants.
 // =======================================================================
@@ -575,7 +571,7 @@ void demarrerWifi() {
 
 void configurerOTA() {
   // Toujours actif : reseau domestique de confiance, pas d'authentification
-  // requise (decision explicite, docs/adr/0006). Si un mot de passe OTA est
+  // requise (decision explicite). Si un mot de passe OTA est
   // quand meme renseigne, il protege cette seule voie de mise a jour --
   // simple bonus optionnel, plus une exigence.
   ArduinoOTA.setHostname(hostnameCourant.c_str());
@@ -682,7 +678,7 @@ String pageApiJson() {
   auto arrondi = [](float v, int decimales) { return serialized(String(v, decimales)); };
   JsonDocument d;
   // Calibration incoherente : null plutot que 0 -- un client qui ne lirait
-  // que niveau_pct croirait sinon la cuve vide (docs/adr/0011).
+  // que niveau_pct croirait sinon la cuve vide.
   NiveauCuve n = niveauCourant();
   if (n.valide) {
     d["niveau_pct"] = arrondi(n.pct, 1);
@@ -898,7 +894,7 @@ void configurerServeurWeb() {
 }
 
 // =======================================================================
-// Commandes (serie et, via /cli, WiFi -- voir docs/adr/0005) : le port
+// Commandes (serie et, via /cli, WiFi) : le port
 // serie disparait pour de bon une fois la carte installee a la cuve, donc
 // chaque commande doit fonctionner identiquement sur les deux canaux.
 // =======================================================================
@@ -1005,7 +1001,7 @@ void traiterCommande(String ligne, Print& sortie) {
       } else {
         prefs.putString("ip", arg); prefs.putBool("usedhcp", false);
         ipCourante = arg; dhcpCourant = false;
-        sortie.println(F("IP fixe enregistree (reboot pour appliquer). ATTENTION : une IP/passerelle/masque incorrects suivis de 'reboot' rendent l'appareil injoignable, sans filet de secours une fois installe (docs/adr/0005)."));
+        sortie.println(F("IP fixe enregistree (reboot pour appliquer). ATTENTION : une IP/passerelle/masque incorrects suivis de 'reboot' rendent l'appareil injoignable, sans filet de secours une fois installe."));
       }
     }
   } else if (mot == "reconnecter") {
@@ -1038,8 +1034,8 @@ void traiterSerie() {
   }
 }
 
-// Equivalent WiFi des commandes serie (docs/adr/0005). Pas d'authentification
-// (docs/adr/0006, decision explicite : reseau domestique de confiance, pas
+// Equivalent WiFi des commandes serie. Pas d'authentification
+// (decision explicite : reseau domestique de confiance, pas
 // d'acces expose publiquement -- une compromission ici n'a pas d'impact
 // juge significatif dans ce contexte).
 void gererCli() {
@@ -1120,7 +1116,7 @@ void loop() {
 
   // Alertes de niveau (alertes_niveau.h) : le module decide et ecrit les
   // avis ; ici, seulement le journal et l'envoi au proprietaire et aux chats
-  // autorises (docs/adr/0008). L'etat est persiste avant les envois, comme
+  // autorises. L'etat est persiste avant les envois, comme
   // avant l'extraction du module.
   std::vector<std::string> avisNiveau =
       avancerAlertesNiveau(niveauCourant(), !capteurMuet, consignesNiveau, epochFiable, alertesNiveau);
@@ -1131,7 +1127,7 @@ void loop() {
     envoyerAlerteEau(texte);
   }
 
-  // Calibration incoherente avec la cuve (docs/adr/0011) : la mesure est
+  // Calibration incoherente avec la cuve : la mesure est
   // ignoree, donc plus aucune alerte de niveau ne partira. Le proprietaire
   // seul doit le savoir, au demarrage comme au moment ou une commande la
   // rend incoherente. L'avis est retente (au plus une fois par minute) tant

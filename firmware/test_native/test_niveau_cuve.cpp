@@ -1,5 +1,5 @@
 // Suite de tests native (hote) pour la conversion distance -> niveau de
-// cuve (docs/adr/0011), sans carte ESP32 requise.
+// cuve, sans carte ESP32 requise.
 //
 // Compiler et executer -- voir lancer.sh pour l'ajustement de sysroot
 // sur le mac de l'auteur :

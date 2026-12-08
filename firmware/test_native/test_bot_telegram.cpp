@@ -9,7 +9,7 @@
 //   g++ -std=c++17 -I../include ../src/bot_telegram.cpp test_bot_telegram.cpp -o /tmp/test_bot_telegram && /tmp/test_bot_telegram
 //
 // Les tests passent par la seule interface du module : un message recu en
-// entree, les actions rendues en sortie. Les regles de docs/adr/0008 y sont
+// entree, les actions rendues en sortie. Les regles d'acces y sont
 // verifiees une par une.
 
 #include <cassert>
@@ -108,7 +108,7 @@ static void test_telegram_non_configure_n_autorise_personne() {
 }
 
 // ---------------------------------------------------------------------
-// Un inconnu n'apprend rien, le proprietaire apprend tout (ADR 0008)
+// Un inconnu n'apprend rien, le proprietaire apprend tout
 // ---------------------------------------------------------------------
 
 static void test_un_inconnu_ne_recoit_jamais_de_reponse() {

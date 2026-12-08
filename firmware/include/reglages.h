@@ -1,6 +1,6 @@
 #pragma once
 // Reglages simples : une valeur que le proprietaire change par une commande
-// (port serie ou /cli, docs/adr/0005), gardee en NVS, avec un repli dans
+// (port serie ou /cli), gardee en NVS, avec un repli dans
 // secrets.h. Chaque reglage est decrit une seule fois, sur une ligne de
 // table ; ce module en tire le chargement au demarrage, la commande, la
 // reponse, l'effacement par groupe ("raz", "oublier") et l'aide.

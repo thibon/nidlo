@@ -1,5 +1,5 @@
 # Intégration continue : à chaque modification, les tests natifs tournent
-# et le firmware est compilé, pour ne jamais flasher en OTA (docs/adr/0005)
+# et le firmware est compilé, pour ne jamais flasher en OTA
 # un firmware qui ne compile pas.
 # secrets.h n'est pas versionné : il est recréé depuis secrets.h.exemple,
 # ce qui vérifie au passage que l'exemple suffit à compiler.

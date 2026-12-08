@@ -22,6 +22,7 @@ suites=(
   "test_serie_niveau:serie_niveau.cpp"
   "test_reglages:reglages.cpp"
   "test_bot_telegram:bot_telegram.cpp"
+  "test_acces_cli:acces_cli.cpp"
 )
 
 cd "$src"

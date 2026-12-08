@@ -183,6 +183,14 @@ Ce projet est 100% le produit d'un développement agentique. Le code n'a pas ét
 
 La page web et `/cli` **n'ont pas de mot de passe**. Le boîtier part du principe que le WiFi de la maison est un réseau de confiance. **N'exposez jamais le boîtier sur internet** (pas de redirection de port sur la box). Telegram est le seul canal ouvert vers l'extérieur, et il ne répond qu'aux personnes autorisées.
 
+`/cli` n'exécute que les commandes adressées au boîtier par son nom (`http://nidlo.local`) ou par son adresse IP. Une page d'un autre site, ouverte sur un ordinateur de la maison, ne peut donc pas le commander à votre insu.
+
+**La mise à jour par WiFi n'a pas de mot de passe par défaut** : toute personne connectée au WiFi de la maison peut installer un autre programme sur le boîtier. Pour l'empêcher, définissez un mot de passe avec la commande `ota <mot de passe>` (ou `FALLBACK_OTA_PASSWORD` dans `secrets.h`), redémarrez le boîtier, puis ajoutez-le à chaque mise à jour :
+
+```bash
+pio run -e esp32dev-ota -t upload --upload-flags="--auth=<mot de passe>"
+```
+
 ## Développement
 
 Le cœur du programme (calcul du niveau, alertes, bot Telegram, historique, réglages) n'a aucune dépendance Arduino. Il est testé sur ordinateur, sans carte :
@@ -201,7 +209,7 @@ CXXFLAGS="-isystem $(xcrun --show-sdk-path)/usr/include/c++/v1" firmware/test_na
 
 - Prendre en charge les cuves verticales et cubiques (IBC).
 - Compter l'eau qui arrive du réseau avec un débitmètre, pour tenir un journal des coupures (dates, durées) à opposer au fournisseur.
-- Annoncer la prochaine arrivée d'eau d'après les plannings de tours d'eau publiés par les communes (et voir sir les tours d'eau affichés sont appliqués. Spoiler: pas de partout)
+- Annoncer la prochaine arrivée d'eau d'après les plannings de tours d'eau publiés par les communes (et voir si les tours d'eau affichés sont appliqués. Spoiler: pas de partout)
 
 ## Contribuer, poser une question
 

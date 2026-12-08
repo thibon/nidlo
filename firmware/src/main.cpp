@@ -20,6 +20,7 @@
 #include <algorithm>
 
 #include "secrets.h"
+#include "acces_cli.h"
 #include "bot_telegram.h"
 #include "serie_niveau.h"
 #include "niveau_cuve.h"
@@ -890,6 +891,10 @@ void configurerServeurWeb() {
   });
   serveur.on("/journal", HTTP_GET, servirJournal(JOURNAL_CHEMIN));
   serveur.on("/cli", HTTP_POST, gererCli);
+  // gererCli() lit Origin (acces_cli.h) : le serveur ne garde que les
+  // en-tetes demandes ici.
+  static const char* entetesLus[] = {"Origin"};
+  serveur.collectHeaders(entetesLus, 1);
   serveur.begin();
 }
 
@@ -1037,8 +1042,17 @@ void traiterSerie() {
 // Equivalent WiFi des commandes serie. Pas d'authentification
 // (decision explicite : reseau domestique de confiance, pas
 // d'acces expose publiquement -- une compromission ici n'a pas d'impact
-// juge significatif dans ce contexte).
+// juge significatif dans ce contexte). Seule une requete adressee au
+// boitier lui-meme est executee (acces_cli.h) : une page d'un autre site
+// ouverte sur un ordinateur de la maison ne peut pas commander le boitier.
 void gererCli() {
+  if (!requeteCliAutorisee(serveur.hostHeader().c_str(), serveur.header("Origin").c_str(), hostnameCourant,
+                           WiFi.localIP().toString().c_str())) {
+    serveur.send(403, "text/plain",
+                 String("Requete refusee : ouvrez la page par http://") + hostnameCourant.c_str() +
+                     ".local ou par l'adresse IP du boitier.\n");
+    return;
+  }
   if (!serveur.hasArg("commande")) {
     serveur.send(400, "text/plain", "Parametre 'commande' manquant.\n");
     return;

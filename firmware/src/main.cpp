@@ -1,4 +1,4 @@
-// Yadlo — niveau de cuve tampon et alertes Telegram
+// Nidlo — niveau de cuve tampon et alertes Telegram
 //
 // Lit la sonde ultrason A02YYUW (UART) posée au-dessus de la cuve tampon,
 // filtre et calibre la mesure, l'expose en WiFi (page web + /api JSON) et
@@ -1093,9 +1093,9 @@ void setup() {
   esp_task_wdt_init(WDT_TIMEOUT_S, true);
   esp_task_wdt_add(NULL);
 
-  Serial.println(F("Yadlo demarre. Tapez ? pour l'aide."));
+  Serial.println(F("Nidlo demarre. Tapez ? pour l'aide."));
   journaliser("Demarrage");
-  envoyerTelegram("Yadlo demarre.");
+  envoyerTelegram("Nidlo demarre.");
 }
 
 void loop() {

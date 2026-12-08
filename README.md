@@ -44,12 +44,12 @@ Nidlo est un petit projet domotique composé d'un boîtier à poser au-dessus de
 
 ## Matériel
 
-| Pièce | Remarque |
-|---|---|
-| Carte ESP32 DevKit (type `esp32dev`, 38 broches) | n'importe quel clone courant |
-| Capteur ultrason **A02YYUW**, version **UART** | étanche IP67, supporte bien l'humidité d'une cave. Éviter le JSN-SR04T, que la condensation fausse |
-| Alimentation 5 V (chargeur USB) | le boîtier reste branché sur secteur |
-| Boîtier étanche, câble, presse-étoupe | |
+| Pièce | Remarque | Utilisé ici |
+|---|---|---|
+| Carte ESP32 DevKit (type `esp32dev`, 38 broches) | n'importe quel clone courant | [Amazon](https://www.amazon.fr/dp/B0D8T7LZF2) |
+| Capteur ultrason **A02YYUW**, version **UART** | étanche IP67, supporte bien l'humidité d'une cave. Éviter le JSN-SR04T, que la condensation fausse | [AliExpress](https://fr.aliexpress.com/item/4000312560051.html) |
+| Alimentation 5 V (chargeur USB) | le boîtier reste branché sur secteur | |
+| Boîtier étanche, câble, presse-étoupe | | |
 
 Budget indicatif : 25 à 40 € de pièces.
 
